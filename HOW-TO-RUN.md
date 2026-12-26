@@ -18,7 +18,12 @@ Fill it in and click **Save and generate**:
 | Default device | which phone the emulator opens with |
 | When done | open in VS Code, init git, boot the emulator |
 
-The window opens instantly — nothing is compiled first.
+The window opens instantly - nothing is compiled first. It is drawn with WPF, so it
+stays sharp at any display scaling, and the panel on the left previews the folder and
+package that will be created while you type.
+
+When it finishes, the same window shows where the project landed and offers **Open
+folder**, **Open in VS Code** and **Run the emulator**.
 
 ---
 
@@ -73,7 +78,7 @@ To debug: run **Emulator (dev) with debugger** and, under *Run and Debug*, pick
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The wizard window does not open | execution policy | use `new.bat` (it already passes `-ExecutionPolicy Bypass`) |
+| The wizard window does not open | execution policy or MTA host | use `new.bat` (it passes `-ExecutionPolicy Bypass -Sta`) |
 | `JAVA_HOME` not found | JDK missing from PATH | install a JDK 17+ and reopen the terminal |
 | Slow first run | Gradle downloading dependencies | normal; only the first time |
 | Black emulator window | old graphics driver | uncomment `org.jetbrains.skiko.renderApi=SOFTWARE` in `gradle.properties` |

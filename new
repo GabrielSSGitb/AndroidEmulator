@@ -29,7 +29,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 if [ "${#PS_ARGS[@]}" -eq 0 ]; then
-    exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT"
+    exec powershell -NoProfile -ExecutionPolicy Bypass -Sta -File "$SCRIPT"
 fi
 
-exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT" "${PS_ARGS[@]}"
+exec powershell -NoProfile -ExecutionPolicy Bypass -Sta -File "$SCRIPT" "${PS_ARGS[@]}"

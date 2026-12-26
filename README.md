@@ -128,7 +128,7 @@ powershell -File scripts/generate.ps1 `
 AndroidEmulator/
 ├── new, new.bat            opens the wizard
 ├── scripts/
-│   ├── wizard.ps1          the window (Windows Forms - opens instantly, compiles nothing)
+│   ├── wizard.ps1          the window (WPF/XAML - opens instantly, compiles nothing)
 │   └── generate.ps1        the engine: copies, replaces, validates
 └── template/               the model project, with __LIKE_THIS__ markers
 ```
