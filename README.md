@@ -149,7 +149,6 @@ the template ships with it.
 | **JDK 17+** | tested with the JDK 25 already installed on this machine (`java -version`) |
 | **Windows** | the wizard and `run` use PowerShell 5.1, which ships with the system |
 | **VS Code** | optional; the wizard opens the project when the `code` command exists |
-| **Internet** | only on the first build, for Gradle to download Kotlin and Compose |
 
 No Android SDK, adb, Google emulator or Android Studio required.
 
