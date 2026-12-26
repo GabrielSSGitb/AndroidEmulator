@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#
+# Boots __PROJECT_NAME__ and lets you pick the runnable.
+#
+#   ./run                  dev environment, runnable menu
+#   ./run dev              test environment (sample data)
+#   ./run --real           production environment (data on disk)
+#   ./run dev -r emulator  pick the runnable up front
+#   ./run --list           show the runnables
+#   ./run dev --debug      wait for the debugger on port 5005
+#
+# The logic lives in scripts/run.ps1: menu, colors and reading runnables.json come for
+# free in Windows PowerShell.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT="$DIR/scripts/run.ps1"
+
+if command -v cygpath >/dev/null 2>&1; then
+    SCRIPT="$(cygpath -w "$SCRIPT")"
+fi
+
+if [ "$#" -eq 0 ]; then
+    exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT"
+fi
+
+exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT" "$@"

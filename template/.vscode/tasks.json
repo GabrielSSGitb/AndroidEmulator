@@ -1,0 +1,68 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run (choose runnable)",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "__PROJECT_SLUG__" },
+            "detail": "Asks which runnable, in the dev environment"
+        },
+        {
+            "label": "Emulator (dev)",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat dev -r emulator",
+            "problemMatcher": [],
+            "isBackground": true,
+            "presentation": { "panel": "dedicated", "group": "__PROJECT_SLUG__" },
+            "detail": "Opens the emulator with sample data"
+        },
+        {
+            "label": "Emulator (--real)",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat --real -r emulator",
+            "problemMatcher": [],
+            "isBackground": true,
+            "presentation": { "panel": "dedicated", "group": "__PROJECT_SLUG__" },
+            "detail": "Opens the emulator in the production environment"
+        },
+        {
+            "label": "Emulator (dev) with debugger",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat dev -r emulator --debug",
+            "problemMatcher": [],
+            "isBackground": true,
+            "presentation": { "panel": "dedicated", "group": "__PROJECT_SLUG__" },
+            "detail": "Starts waiting for the attach on port 5005"
+        },
+        {
+            "label": "Console (dev)",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat dev -r console",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "__PROJECT_SLUG__" },
+            "detail": "Runs the app with no UI"
+        },
+        {
+            "label": "Tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/gradlew.bat test",
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Full build",
+            "type": "shell",
+            "command": "${workspaceFolder}/gradlew.bat build",
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "List runnables",
+            "type": "shell",
+            "command": "${workspaceFolder}/run.bat --list",
+            "problemMatcher": []
+        }
+    ]
+}

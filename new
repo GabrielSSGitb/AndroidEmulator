@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#
+# Kotlin Studio - the wizard that creates a new Kotlin project.
+#
+#   ./new                 opens the window
+#   ./new --base D:/dev   suggests a different destination folder
+#
+# Without the interface, straight from the command line:
+#
+#   powershell -File scripts/generate.ps1 -Name "My App" \
+#              -Package com.example.myapp -Destination D:/dev/my-app
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT="$DIR/scripts/wizard.ps1"
+
+if command -v cygpath >/dev/null 2>&1; then
+    SCRIPT="$(cygpath -w "$SCRIPT")"
+fi
+
+PS_ARGS=()
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --base|--folder) shift; PS_ARGS+=("-BaseFolder" "$1") ;;
+        --help|-h) sed -n '3,12p' "$0" | sed 's/^# \?//'; exit 0 ;;
+        *) PS_ARGS+=("$1") ;;
+    esac
+    shift
+done
+
+if [ "${#PS_ARGS[@]}" -eq 0 ]; then
+    exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT"
+fi
+
+exec powershell -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT" "${PS_ARGS[@]}"

@@ -1,0 +1,41 @@
+{
+  "default": "emulator",
+  "runnables": [
+    {
+      "id": "emulator",
+      "name": "App in the emulator",
+      "description": "Opens the UI inside a phone frame, right here on the desktop",
+      "task": ":emulator:run",
+      "args": "--device __DEVICE__",
+      "debug": true
+    },
+    {
+      "id": "console",
+      "name": "App in console mode",
+      "description": "Runs domain and data with no UI, straight in the terminal",
+      "task": ":app:run",
+      "debug": true
+    },
+    {
+      "id": "tests",
+      "name": "Unit tests",
+      "description": "Runs the :app module tests",
+      "task": "test",
+      "debug": false
+    },
+    {
+      "id": "build",
+      "name": "Full build",
+      "description": "Compiles everything and runs the tests",
+      "task": "build",
+      "debug": false
+    },
+    {
+      "id": "clean",
+      "name": "Clean build output",
+      "description": "Deletes the build directory of every module",
+      "task": "cleanAll",
+      "debug": false
+    }
+  ]
+}

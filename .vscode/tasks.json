@@ -1,0 +1,24 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "New Kotlin project (wizard)",
+            "type": "shell",
+            "command": "${workspaceFolder}/new.bat",
+            "problemMatcher": [],
+            "presentation": { "panel": "dedicated", "group": "kotlin-studio" },
+            "detail": "Opens the window to fill in the project details"
+        },
+        {
+            "label": "New Kotlin project (command line)",
+            "type": "shell",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/scripts/generate.ps1\" -Name \"${input:name}\" -Package \"${input:package}\" -Destination \"${input:destination}\"",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        { "id": "name", "type": "promptString", "description": "Project name", "default": "My App" },
+        { "id": "package", "type": "promptString", "description": "Package", "default": "com.example.myapp" },
+        { "id": "destination", "type": "promptString", "description": "Destination folder" }
+    ]
+}
